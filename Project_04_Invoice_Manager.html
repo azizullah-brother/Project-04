@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project 04 — Invoice Manager</title>
+<style>
+:root{--navy:#10233f;--gold:#d5ad55;--bg:#f3f5f8;--ink:#172437;--muted:#6b7788;--line:#e2e7ee;--red:#b42318;--green:#147d52}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Arial}
+header{background:linear-gradient(110deg,#0b1b31,#18395c);color:white;padding:20px clamp(16px,4vw,42px);border-bottom:4px solid var(--gold)}
+header .top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:22px;margin:0;letter-spacing:.4px}header p{margin:5px 0 0;color:#d8e1ed;font-size:13px}
+main{max-width:1250px;margin:24px auto;padding:0 16px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #12233b0a}
+h2{font-size:18px;margin:0 0 15px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+label{display:block;font-size:12px;font-weight:700;color:#526176;margin-bottom:5px}input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e0;border-radius:8px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:8px;padding:10px 15px;background:var(--navy);color:white;font-weight:700;cursor:pointer}button.gold{background:var(--gold);color:#172437}button.light{background:#eaf0f6;color:var(--navy)}button.danger{background:#a92b2b}button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.muted{color:var(--muted);font-size:13px}.hidden{display:none!important}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px}.stat b{display:block;font-size:22px;margin-top:4px}
+table{width:100%;border-collapse:collapse;min-width:850px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f0f3f7;color:#33445a;position:sticky;top:0}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.badge{display:inline-block;padding:4px 8px;border-radius:30px;background:#fff1d4;color:#79520b;font-size:11px;font-weight:700}.badge.paid{background:#dcf5e9;color:#11613e}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tabs button{background:#e7edf4;color:#20334d}.tabs button.active{background:var(--navy);color:white}
+#message{padding:10px 13px;border-radius:8px;margin-bottom:14px;display:none}.error{background:#fff0ef;color:var(--red)}.success{background:#e8f7ef;color:var(--green)}
+footer{text-align:center;color:#788597;padding:25px;font-size:12px}
+@media(max-width:600px){header{padding:17px}h1{font-size:19px}.panel{padding:15px}}
+@media print{header,.no-print,#loginPanel,#entryPanel,#userPanel,footer{display:none!important}body{background:white}.panel{box-shadow:none;border:0;padding:0}main{margin:0;max-width:none}.tablewrap{overflow:visible}table{min-width:0}th,td{font-size:10px;padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>AZIZ ULLAH &amp; BROTHER</h1><p>PROJECT 04 · INVOICE &amp; PAYMENT MANAGEMENT</p></div><div id="accountArea" class="muted" style="color:#e4eaf2"></div></div></header>
+<main>
+<div id="message"></div>
+<section id="loginPanel" class="panel">
+<h2>Secure Login</h2>
+<div class="grid"><div><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Your Firebase email"></div><div><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div>
+<div class="actions"><button id="loginBtn">Sign in</button><button class="light" id="signupBtn">Create account</button></div>
+<p class="muted">First account: create an account, then select “Initialize first Admin” below. This works only while the bootstrap document does not exist.</p>
+<button class="gold" id="bootstrapBtn">Initialize first Admin</button>
+</section>
+
+<section id="appArea" class="hidden">
+<div class="stats">
+<div class="stat"><span class="muted">Active invoices</span><b id="statCount">0</b></div>
+<div class="stat"><span class="muted">Outstanding balance</span><b id="statBalance">0.00</b></div>
+<div class="stat"><span class="muted">My active invoices</span><b id="statMine">0</b></div>
+</div>
+<div class="panel no-print">
+<div class="tabs">
+<button class="active" data-tab="activeTab">Active invoices</button>
+<button data-tab="archiveTab">Paid archive</button>
+<button data-tab="entryTab" id="entryTabBtn">New invoice</button>
+<button data-tab="usersTab" id="usersTabBtn">Users</button>
+<button data-tab="logsTab" id="logsTabBtn">Activity logs</button>
+</div>
+<div id="activeTab" class="tabbody">
+<div class="grid" style="margin-bottom:12px"><div><label>Search invoice / customer</label><input id="searchBox" placeholder="Search..."></div><div><label>View</label><select id="viewFilter"><option value="all">All permitted invoices</option><option value="mine">My invoices</option></select></div></div>
+<div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Due</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invoiceRows"></tbody></table></div>
+<div class="actions"><button class="light" id="printBtn">Print list</button><button class="light" id="refreshBtn">Refresh</button></div>
+</div>
+<div id="archiveTab" class="tabbody hidden"><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody id="archiveRows"></tbody></table></div></div>
+<div id="entryTab" class="tabbody hidden">
+<h2 id="formTitle">Create invoice</h2>
+<div class="grid">
+<div><label>Invoice number *</label><input id="fNumber"></div><div><label>Customer name *</label><input id="fCustomer"></div>
+<div><label>Invoice date *</label><input id="fDate" type="date"></div><div><label>Due date *</label><input id="fDue" type="date"></div>
+<div><label>Total amount *</label><input id="fTotal" type="number" min="0.01" step="0.01"></div>
+</div>
+<div class="actions"><button id="saveInvoiceBtn">Save invoice</button><button class="light" id="cancelEditBtn">Clear</button></div>
+<p class="muted">New invoices start unpaid. Payments are recorded separately below.</p>
+</div>
+<div id="usersTab" class="tabbody hidden">
+<h2>User management (Admin)</h2>
+<div class="grid"><div><label>Firebase UID</label><input id="uUid" placeholder="User UID"></div><div><label>Username</label><input id="uName" placeholder="Display name"></div><div><label>Role</label><select id="uRole"><option value="normal">Normal</option><option value="limited">Limited</option><option value="admin">Admin</option></select></div><div><label>Active</label><select id="uActive"><option value="true">Yes</option><option value="false">No</option></select></div><div><label>Can delete invoices</label><select id="uDelete"><option value="false">No</option><option value="true">Yes</option></select></div></div>
+<div class="actions"><button id="saveUserBtn">Save user role</button></div><p class="muted">Create the user's Firebase Authentication account separately, then enter their UID here. Only Admin can change roles.</p>
+<div class="tablewrap"><table><thead><tr><th>UID</th><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th>Delete permission</th></tr></thead><tbody id="userRows"></tbody></table></div>
+</div>
+<div id="logsTab" class="tabbody hidden"><h2>Immutable activity log</h2><div class="tablewrap"><table><thead><tr><th>Time</th><th>Action</th><th>Details</th><th>By</th></tr></thead><tbody id="logRows"></tbody></table></div></div>
+</div>
+</section>
+<section id="paymentPanel" class="panel hidden no-print">
+<h2>Record payment</h2><div class="grid"><div><label>Invoice</label><select id="paymentInvoice"></select></div><div><label>Payment date</label><input id="pDate" type="date"></div><div><label>Amount</label><input id="pAmount" type="number" min="0.01" step="0.01"></div><div><label>Note</label><input id="pNote" placeholder="Optional note"></div></div>
+<div class="actions"><button id="paymentBtn">Save payment</button></div>
+<p class="muted">When fully paid, invoice is moved to the paid archive in one Firestore batch.</p>
+</section>
+</section>
+</main><footer>PROJECT 04 · Secure invoice records · ARYAAN</footer>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection, getDocs, updateDoc, deleteDoc, query, orderBy, writeBatch, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// 1) Paste your Firebase Web App config here (Firebase Console > Project settings > Your apps).
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const $ = id => document.getElementById(id);
+let app, auth, db, currentUser=null, profile=null, invoices=[], archives=[], editingId=null;
+const money = n => Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const today = () => new Date().toISOString().slice(0,10);
+function msg(s, bad=false){$('message').textContent=s;$('message').className=bad?'error':'success';$('message').style.display='block';}
+function hideMsg(){$('message').style.display='none';}
+function readyConfig(){return firebaseConfig.apiKey!=="PASTE_API_KEY" && firebaseConfig.projectId!=="YOUR_PROJECT_ID";}
+function role(){return profile?.role||'normal';}
+function admin(){return role()==='admin';}
+function canDelete(){return admin()||(role()==='limited'&&profile?.canDeleteInvoices===true);}
+function log(action, details){return addDoc(collection(db,'activity_logs'),{action,details,performedByUid:currentUser.uid,performedByName:profile.username||currentUser.email,performedAt:serverTimestamp()});}
+async function startFirebase(){
+ if(!readyConfig()){msg('Firebase config abhi placeholder hai. Code mein firebaseConfig ki 6 values apne Firebase project se paste karein.',true);return false;}
+ app=initializeApp(firebaseConfig);auth=getAuth(app);db=getFirestore(app);
+ onAuthStateChanged(auth,async user=>{
+  currentUser=user;profile=null;
+  if(!user){$('loginPanel').classList.remove('hidden');$('appArea').classList.add('hidden');$('paymentPanel').classList.add('hidden');$('accountArea').textContent='';return;}
+  try{
+   const snap=await getDoc(doc(db,'users',user.uid));
+   if(!snap.exists()){msg('Account profile nahi mila. Admin se apna UID register karwayein.',true);await signOut(auth);return;}
+   profile=snap.data();
+   if(profile.active!==true){msg('Account inactive hai. Admin se rabta karein.',true);await signOut(auth);return;}
+   $('loginPanel').classList.add('hidden');$('appArea').classList.remove('hidden');$('paymentPanel').classList.remove('hidden');
+   $('accountArea').textContent=(profile.username||user.email)+' · '+role();
+   $('usersTabBtn').classList.toggle('hidden',!admin());$('logsTabBtn').classList.toggle('hidden',!admin());
+   $('entryTabBtn').classList.remove('hidden');
+   $('viewFilter').value=(role()==='normal'?'mine':'all');
+   await refreshAll();
+  }catch(e){msg(e.message,true);}
+ });
+ return true;
+}
+$('loginBtn').onclick=async()=>{hideMsg();try{if(!auth){if(!await startFirebase())return;}await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);}catch(e){msg(e.message,true);}};
+$('signupBtn').onclick=async()=>{hideMsg();try{if(!auth){if(!await startFirebase())return;}await createUserWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);}catch(e){msg(e.message,true);}};
+$('bootstrapBtn').onclick=async()=>{
+ try{
+  if(!auth){if(!await startFirebase())return;}
+  if(!auth.currentUser){await signInWithEmailAndPassword(auth,$('loginEmail').value.trim(),$('loginPassword').value);}
+  const u=auth.currentUser, boot=doc(db,'system','bootstrap');
+  if((await getDoc(boot)).exists())throw Error('Bootstrap already initialized. Existing Admin se contact karein.');
+  const batch=writeBatch(db);
+  batch.set(doc(db,'users',u.uid),{uid:u.uid,username:u.email.split('@')[0],email:u.email,role:'admin',active:true,canDeleteInvoices:true,createdAt:serverTimestamp()});
+  batch.set(boot,{initialized:true,rootAdminUid:u.uid,createdAt:serverTimestamp()});
+  await batch.commit();msg('First Admin initialized. Login session refresh ho raha hai.');
+ }catch(e){msg(e.message,true);}
+};
+$('logoutBtn')?.addEventListener('click',()=>signOut(auth));
+async function refreshAll(){
+ const [a,b]=await Promise.all([getDocs(collection(db,'invoices')),getDocs(collection(db,'paid_invoices_archive'))]);
+ invoices=a.docs.map(d=>({id:d.id,...d.data()}));archives=b.docs.map(d=>({id:d.id,...d.data()}));
+ renderInvoices();renderArchive();fillPaymentSelect();
+ $('statCount').textContent=invoices.length;
+ $('statBalance').textContent=money(invoices.reduce((s,x)=>s+Number(x.remainingBalance||0),0));
+ $('statMine').textContent=invoices.filter(x=>x.createdByUid===currentUser.uid).length;
+ if(admin()){await loadUsers();await loadLogs();}
+}
+function renderInvoices(){
+ const term=$('searchBox').value.toLowerCase(), mine=$('viewFilter').value==='mine';
+ const rows=invoices.filter(x=>(!mine||x.createdByUid===currentUser.uid)&&(`${x.invoiceNumber} ${x.customerName}`.toLowerCase().includes(term)));
+ $('invoiceRows').innerHTML=rows.map(x=>`<tr><td>${esc(x.invoiceNumber)}</td><td>${esc(x.customerName)}</td><td>${esc(x.invoiceDate)}</td><td>${esc(x.dueDate)}</td><td>${money(x.totalAmount)}</td><td>${money(x.paidAmount)}</td><td><b>${money(x.remainingBalance)}</b></td><td><span class="badge">${esc(x.status)}</span></td><td><button class="light" data-pay="${x.id}">Pay</button> ${canEdit(x)?`<button class="light" data-edit="${x.id}">Edit</button>`:''} ${canDelete()?`<button class="danger" data-del="${x.id}">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan="9">No invoices found.</td></tr>';
+ $('invoiceRows').querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{$('paymentInvoice').value=b.dataset.pay;$('pAmount').focus();});
+ $('invoiceRows').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editInvoice(b.dataset.edit));
+ $('invoiceRows').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>removeInvoice(b.dataset.del));
+}
+function canEdit(x){return admin()||role()==='limited'||x.createdByUid===currentUser.uid;}
+function renderArchive(){$('archiveRows').innerHTML=archives.map(x=>`<tr><td>${esc(x.invoiceNumber)}</td><td>${esc(x.customerName)}</td><td>${esc(x.invoiceDate)}</td><td>${money(x.totalAmount)}</td><td>${money(x.paidAmount)}</td><td><span class="badge paid">Paid</span></td></tr>`).join('')||'<tr><td colspan="6">No archived invoices.</td></tr>';}
+function fillPaymentSelect(){$('paymentInvoice').innerHTML=invoices.map(x=>`<option value="${x.id}">${esc(x.invoiceNumber)} — ${esc(x.customerName)} (${money(x.remainingBalance)})</option>`).join('');}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function clearForm(){editingId=null;['fNumber','fCustomer','fDate','fDue','fTotal'].forEach(id=>$(id).value='');$('formTitle').textContent='Create invoice';$('saveInvoiceBtn').textContent='Save invoice';}
+function editInvoice(id){const x=invoices.find(v=>v.id===id);if(!x||!canEdit(x))return;editingId=id;$('fNumber').value=x.invoiceNumber;$('fCustomer').value=x.customerName;$('fDate').value=x.invoiceDate;$('fDue').value=x.dueDate;$('fTotal').value=x.totalAmount;$('formTitle').textContent='Edit invoice';$('saveInvoiceBtn').textContent='Update invoice';switchTab('entryTab');}
+$('saveInvoiceBtn').onclick=async()=>{
+ try{
+  const invoiceNumber=$('fNumber').value.trim(),customerName=$('fCustomer').value.trim(),invoiceDate=$('fDate').value,dueDate=$('fDue').value,totalAmount=Number($('fTotal').value);
+  if(!invoiceNumber||!customerName||!invoiceDate||!dueDate||!(totalAmount>0))throw Error('Required fields sahi fill karein.');
+  const duplicate=invoices.find(x=>x.invoiceNumberNormalized===invoiceNumber.toLowerCase().replace(/\s+/g,'')&&x.id!==editingId);if(duplicate)throw Error('Duplicate invoice number.');
+  if(editingId){
+   const old=invoices.find(x=>x.id===editingId);if(!canEdit(old))throw Error('Permission denied.');
+   const paidAmount=Number(old.paidAmount||0);if(totalAmount<paidAmount)throw Error('Total amount paid amount se kam nahi ho sakta.');
+   const remainingBalance=+(totalAmount-paidAmount).toFixed(2);
+   await updateDoc(doc(db,'invoices',editingId),{invoiceNumber,invoiceNumberNormalized:invoiceNumber.toLowerCase().replace(/\s+/g,''),customerName,invoiceDate,dueDate,totalAmount,remainingBalance,status:paidAmount>0?'Partial Payment':'Unpaid',lastEditedByUid:currentUser.uid,lastEditedAt:serverTimestamp()});
+   await log('invoice_edited',`Invoice ${invoiceNumber} updated`);
+  }else{
+   const data={invoiceNumber,invoiceNumberNormalized:invoiceNumber.toLowerCase().replace(/\s+/g,''),customerName,invoiceDate,dueDate,totalAmount,paidAmount:0,remainingBalance:totalAmount,status:'Unpaid',payments:[],createdByUid:currentUser.uid,createdByName:profile.username||currentUser.email,lastEditedByUid:currentUser.uid,createdAt:serverTimestamp()};
+   await addDoc(collection(db,'invoices'),data);await log('invoice_created',`Invoice ${invoiceNumber} created`);
+  }
+  clearForm();await refreshAll();switchTab('activeTab');msg('Invoice saved.');
+ }catch(e){msg(e.message,true);}
+};
+async function removeInvoice(id){const x=invoices.find(v=>v.id===id);if(!x||!confirm(`Delete invoice ${x.invoiceNumber}?`))return;try{await deleteDoc(doc(db,'invoices',id));await log('invoice_deleted',`Invoice ${x.invoiceNumber} deleted`);await refreshAll();msg('Invoice deleted.');}catch(e){msg(e.message,true);}}
+$('paymentBtn').onclick=async()=>{
+ try{
+  const id=$('paymentInvoice').value,x=invoices.find(v=>v.id===id),amount=Number($('pAmount').value),date=$('pDate').value,note=$('pNote').value.trim();
+  if(!x||!(amount>0)||!date)throw Error('Invoice, payment date aur valid amount select karein.');
+  if(amount>Number(x.remainingBalance)+0.00001)throw Error('Payment remaining balance se zyada hai.');
+  const paidAmount=+(Number(x.paidAmount)+amount).toFixed(2),remainingBalance=+(Number(x.totalAmount)-paidAmount).toFixed(2);
+  const payment={date,amount,note,recordedBy:profile.username||currentUser.email,recordedByUid:currentUser.uid,recordedAt:new Date().toISOString()};
+  const payments=[...(x.payments||[]),payment],batch=writeBatch(db),invoiceRef=doc(db,'invoices',id);
+  if(remainingBalance<=0.00001){
+   const archiveRef=doc(db,'paid_invoices_archive',id);
+   batch.set(archiveRef,{...x,paidAmount:x.totalAmount,remainingBalance:0,status:'Paid',payments,lastEditedByUid:currentUser.uid,archivedAt:serverTimestamp()});
+   batch.delete(invoiceRef);
+  }else{
+   batch.update(invoiceRef,{paidAmount,remainingBalance,status:'Partial Payment',payments,lastEditedByUid:currentUser.uid,lastEditedAt:serverTimestamp()});
+  }
+  await batch.commit();await log('payment_recorded',`Payment ${money(amount)} for invoice ${x.invoiceNumber}; ${remainingBalance===0?'moved to paid archive':''}`);
+  $('pAmount').value='';$('pNote').value='';await refreshAll();msg(remainingBalance===0?'Fully paid. Invoice moved to archive.':'Payment saved.');
+ }catch(e){msg(e.message,true);}
+};
+async function loadUsers(){const s=await getDocs(collection(db,'users'));$('userRows').innerHTML=s.docs.map(d=>{const x=d.data();return `<tr><td>${esc(d.id)}</td><td>${esc(x.username)}</td><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${x.active?'Yes':'No'}</td><td>${x.canDeleteInvoices?'Yes':'No'}</td></tr>`}).join('');}
+$('saveUserBtn').onclick=async()=>{try{const uid=$('uUid').value.trim(),username=$('uName').value.trim();if(!uid||!username)throw Error('UID aur username required.');const ref=doc(db,'users',uid),old=await getDoc(ref);if(!old.exists())throw Error('User Auth account pehle create karein. Phir UID yahan register karein.');const data={...old.data(),uid,username,role:$('uRole').value,active:$('uActive').value==='true',canDeleteInvoices:$('uDelete').value==='true'};await setDoc(ref,data);await log('user_role_changed',`User ${uid} role set to ${data.role}`);await loadUsers();msg('User updated.');}catch(e){msg(e.message,true);}};
+async function loadLogs(){const s=await getDocs(collection(db,'activity_logs'));const rows=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.performedAt?.seconds||0)-(a.performedAt?.seconds||0)).slice(0,150);$('logRows').innerHTML=rows.map(x=>`<tr><td>${x.performedAt?.toDate?x.performedAt.toDate().toLocaleString():'—'}</td><td>${esc(x.action)}</td><td>${esc(x.details)}</td><td>${esc(x.performedByName||x.performedByUid)}</td></tr>`).join('');}
+function switchTab(id){document.querySelectorAll('.tabbody').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('cancelEditBtn').onclick=clearForm;$('searchBox').oninput=renderInvoices;$('viewFilter').onchange=renderInvoices;$('refreshBtn').onclick=()=>refreshAll().catch(e=>msg(e.message,true));$('printBtn').onclick=()=>window.print();$('pDate').value=today();$('fDate').value=today();$('fDue').value=today();
+startFirebase().catch(e=>msg(e.message,true));
+</script>
+</body></html>
