@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f3efff">
+<title>Project 04 | Invoice Desk</title>
+<style>
+:root{--ink:#292642;--muted:#77748e;--lav:#7866c9;--lav2:#eee9ff;--mint:#dff6ec;--cream:#fffdf7;--line:#e9e5f2;--danger:#c34c5a;--shadow:0 18px 55px rgba(53,43,91,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:linear-gradient(135deg,#f2edff,#f1fbf6 55%,#fff9eb);color:var(--ink);min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--lav);color:white;font-weight:700}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#f1eef9;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff0f1;color:var(--danger);border:1px solid #f5d7da}.small{padding:7px 10px;font-size:12px}
+.shell{max-width:1200px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#806bd2,#9b8ce0);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 8px 20px #8d7bd044}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:.12em}.userbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:12px;color:var(--muted)}
+.panel{background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--shadow);padding:22px}.login-wrap{min-height:82vh;display:grid;place-items:center}.login{width:min(440px,100%);padding:32px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--lav);font-weight:800}.login h2{font-size:28px;margin:8px 0}.sub{color:var(--muted);font-size:14px;line-height:1.6}.field{display:grid;gap:7px;margin:14px 0}.field label{font-size:12px;font-weight:750;color:#5d5976}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:11px;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:#9d8ce2;box-shadow:0 0 0 3px #eee9ff}.full{width:100%;margin-top:8px}.notice{font-size:12px;color:var(--muted);background:#f6f3ff;padding:12px;border-radius:12px;margin-top:16px;line-height:1.5}
+.hidden{display:none!important}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:10px 0 20px}.hero h2{margin:0 0 6px;font-size:26px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat{padding:17px;border-radius:17px;background:linear-gradient(145deg,#fff,#f8f5ff);border:1px solid var(--line)}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar .search{flex:1;min-width:180px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}table{width:100%;border-collapse:collapse;min-width:760px;background:#fff}th{text-align:left;background:#f0ebff;color:#575071;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:13px}td{padding:13px;border-top:1px solid #f0edf5;font-size:13px}tr:hover td{background:#fcfbff}.status{display:inline-block;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:capitalize}.unpaid{background:#fff0f1;color:#b64150}.partial{background:#fff5df;color:#91661a}.paid{background:#e4f7ed;color:#26734e}.actions{display:flex;gap:6px}.empty{text-align:center;padding:35px;color:var(--muted)}.modal-back{position:fixed;inset:0;background:#28243d77;display:grid;place-items:center;padding:15px;z-index:5}.modal{width:min(680px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:22px;padding:24px;box-shadow:0 25px 80px #19152d55}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.message{padding:11px 13px;border-radius:11px;margin:12px 0;font-size:13px;display:none}.message.error{display:block;background:#fff0f1;color:#a33443}.message.ok{display:block;background:#e9f8ef;color:#26734e}.pdfdraft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);background:#fff;border-radius:12px;margin-top:8px}.pdfdraft small{display:block;color:var(--muted);margin-top:3px}.buttonlike{font-size:13px}.foot{text-align:center;color:#928da5;font-size:11px;margin:25px 0 8px;letter-spacing:.12em}
+@media(max-width:760px){.pdfdraft{align-items:flex-start;flex-direction:column}.shell{padding:14px}.top{align-items:flex-start}.stats{grid-template-columns:repeat(2,1fr)}.hero{display:block}.hero button{margin-top:12px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand"><div class="logo">P04</div><div><h1>Project 04 · Invoice Desk</h1><p>LAVENDER · MINT · CREAM</p></div></div>
+    <div class="userbar hidden" id="userbar"><span class="pill" id="who"></span><button class="secondary small" id="logoutBtn">Sign out</button></div>
+  </header>
+
+  <main id="loginView" class="login-wrap">
+    <section class="panel login">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h2>Invoice workspace</h2>
+      <p class="sub">Sign in with your Project 04 Firebase account to manage outstanding invoices.</p>
+      <div id="loginMessage" class="message"></div>
+      <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div>
+      <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div>
+      <button class="full" id="loginBtn">Sign in securely</button>
+      <div class="notice">Only approved, active accounts can use this workspace. User accounts are managed by an administrator.</div>
+    </section>
+  </main>
+
+  <main id="appView" class="hidden">
+    <div class="hero"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Invoice overview</h2><div class="sub" id="welcome">Track unpaid and partial invoices in one place.</div></div><button id="newInvoiceBtn">＋ New invoice</button></div>
+    <section class="panel" style="margin-bottom:18px;background:linear-gradient(120deg,#fff 0%,#f4f0ff 55%,#effbf5 100%)">
+      <div class="hero" style="margin:0;align-items:center"><div><div class="eyebrow">SMART PDF IMPORT</div><h2 style="font-size:20px;margin:5px 0">Upload invoice PDFs</h2><div class="sub">Ek waqt mein 5 PDF tak select karein. Invoice number, customer, dates aur total amount khud read honge.</div></div><label for="pdfFiles" class="buttonlike" style="display:inline-block;background:var(--lav);color:white;padding:12px 16px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">＋ Choose PDFs</label><input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple style="display:none"></div>
+      <div id="pdfMessage" class="message"></div><div id="pdfResults" style="margin-top:12px"></div>
+      <div class="sub" style="font-size:11px;margin-top:10px">PDF se sirf zaroori invoice fields liye jayenge. Save se pehle har extracted record check karna zaroori hai. Scanned PDFs ke liye OCR use hoga.</div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span>Active invoices</span><strong id="statCount">0</strong></div>
+      <div class="stat"><span>Total amount</span><strong id="statTotal">0</strong></div>
+      <div class="stat"><span>Received</span><strong id="statPaid">0</strong></div>
+      <div class="stat"><span>Outstanding</span><strong id="statDue">0</strong></div>
+    </section>
+    <section class="panel">
+      <div class="toolbar">
+        <input class="search" id="searchBox" placeholder="Search invoice no. or customer…">
+        <select class="search" id="statusFilter" style="max-width:170px"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partial</option></select>
+        <button class="secondary small" id="refreshBtn">Refresh</button>
+      </div>
+      <div id="appMessage" class="message"></div>
+      <div class="table-wrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Due date</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="8" class="empty">Loading invoices…</td></tr></tbody></table></div>
+      <p class="sub" style="font-size:11px;margin:12px 2px 0">Paid invoices are archived automatically when the paid amount reaches the total. Amounts are shown in the currency entered for your business.</p>
+    </section>
+  </main>
+  <div class="foot">ARYAAN · PROJECT 04</div>
+</div>
+
+<div id="invoiceModal" class="modal-back hidden">
+ <section class="modal">
+  <div class="modal-head"><h3 id="modalTitle">New invoice</h3><button class="secondary small" id="closeModal">✕</button></div>
+  <div id="modalMessage" class="message"></div>
+  <form id="invoiceForm">
+   <div class="formgrid">
+    <div class="field"><label>Invoice number *</label><input id="fInvoiceNo" required placeholder="INV-002"></div>
+    <div class="field"><label>Customer name *</label><input id="fCustomer" required placeholder="Customer name"></div>
+    <div class="field"><label>Invoice date</label><input id="fInvoiceDate" type="date"></div>
+    <div class="field"><label>Due date *</label><input id="fDueDate" type="date" required></div>
+    <div class="field"><label>Total amount *</label><input id="fTotal" type="number" min="0" step="0.01" required value="0"></div>
+    <div class="field"><label>Paid amount</label><input id="fPaid" type="number" min="0" step="0.01" value="0"></div>
+    <div class="field" id="assignWrap"><label>Assign invoice to user UID</label><input id="fAssigned" placeholder="Paste active user's UID"></div>
+    <div class="field"><label>Notes</label><input id="fNotes" placeholder="Optional note"></div>
+   </div>
+   <div class="sub" id="assignHelp">For limited users, enter the UID of the active user this invoice belongs to.</div>
+   <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" id="saveInvoiceBtn">Save invoice</button></div>
+  </form>
+ </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyC8HzBT7RN1LMBHpXO8TUGBoY2ykto3OQE",
+  authDomain: "project-04-invoice.firebaseapp.com",
+  projectId: "project-04-invoice",
+  storageBucket: "project-04-invoice.firebasestorage.app",
+  messagingSenderId: "1086221203983",
+  appId: "1:1086221203983:web:00245960cc93cf68c9417a",
+  measurementId: "G-EVWKCDHYJ0"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.firestore();
+const ADMIN_UID = "1ZgEajUhsdZIRFw5YSr8lDPhZw62";
+let currentUser = null, profile = null, role = "", invoices = [], editingId = null;
+
+const $ = id => document.getElementById(id);
+const money = n => Number(n || 0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const dateInput = d => { if(!d)return ""; const x=d.toDate?d.toDate():new Date(d); return isNaN(x)? "":x.toISOString().slice(0,10); };
+function msg(id,text,type="error"){const el=$(id);el.textContent=text;el.className="message "+type;}
+function clearMsg(id){const el=$(id);el.textContent="";el.className="message";}
+function roleFor(uid){return uid===ADMIN_UID?"admin":(profile?.role||"");}
+function active(){return role==="admin" || profile?.active===true;}
+function canCreate(){return ["admin","entry","limited"].includes(role);}
+function canEdit(inv){return role==="admin" || (role==="entry" && inv.assignedTo===currentUser.uid) || (role==="limited" && (inv.createdBy===currentUser.uid || (profile?.editGranted||[]).includes(inv.assignedTo)));}
+function canDelete(inv){return canEdit(inv);}
+function showApp(){ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("userbar").classList.remove("hidden");$("who").textContent=(profile?.name||currentUser.email||"User")+" · "+role;$("welcome").textContent="Signed in as "+(profile?.name||currentUser.email)+" ("+role+")."; }
+async function loadProfile(user){
+  if(user.uid===ADMIN_UID){profile={name:"Admin",role:"admin",active:true};role="admin";return;}
+  const snap=await db.collection("users").doc(user.uid).get();
+  if(!snap.exists) throw new Error("Your account has no user profile. Please ask the administrator to approve it.");
+  profile=snap.data(); role=profile.role||"";
+  if(profile.active!==true) throw new Error("Your account is inactive. Please contact the administrator.");
+  if(!["entry","limited"].includes(role)) throw new Error("Your account role is not configured correctly.");
+}
+async function loadInvoices(){
+  clearMsg("appMessage");
+  $("invoiceRows").innerHTML='<tr><td colspan="8" class="empty">Loading invoices…</td></tr>';
+  try{
+    let q=db.collection("invoices");
+    if(role==="entry") q=q.where("assignedTo","==",currentUser.uid);
+    const snap=await q.get();
+    invoices=snap.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.archived!==true);
+    renderInvoices();
+  }catch(e){$("invoiceRows").innerHTML='<tr><td colspan="8" class="empty">Could not load invoices.</td></tr>';msg("appMessage",e.message);}
+}
+function renderInvoices(){
+  const term=$("searchBox").value.trim().toLowerCase(), status=$("statusFilter").value;
+  const shown=invoices.filter(x=>(String(x.invoiceNo||"").toLowerCase().includes(term)||String(x.customerName||"").toLowerCase().includes(term))&&(status==="all"||String(x.status||"").toLowerCase()===status));
+  $("invoiceRows").innerHTML=shown.length?shown.map(x=>{
+    const total=Number(x.totalAmount||0),paid=Number(x.paidAmount||0),remaining=Math.max(0,total-paid),st=remaining<=0&&total>0?"paid":paid>0?"partial":"unpaid";
+    const due=dateInput(x.dueDate);
+    const daysLeft=due?Math.ceil((new Date(due+"T00:00:00")-new Date(new Date().toISOString().slice(0,10)+"T00:00:00"))/86400000):999; const urgent=(st!=="paid"&&daysLeft>=0&&daysLeft<=2);
+    return `<tr style="${urgent?'background:#fff0f1;color:#a33443;font-weight:650':''}"><td><b>${esc(x.invoiceNo||"—")}</b></td><td>${esc(x.customerName||"—")}</td><td>${esc(due||"—")}</td><td>${money(total)}</td><td>${money(paid)}</td><td><b>${money(remaining)}</b></td><td><span class="status ${st}">${st}</span></td><td><div class="actions">${canEdit(x)?`<button class="secondary small" data-edit="${esc(x.id)}">Edit</button>`:""}${canDelete(x)?`<button class="danger small" data-delete="${esc(x.id)}">Delete</button>`:""}</div></td></tr>`;
+  }).join(""):'<tr><td colspan="8" class="empty">No invoices found.</td></tr>';
+  const active=invoices; const total=active.reduce((s,x)=>s+Number(x.totalAmount||0),0),paid=active.reduce((s,x)=>s+Number(x.paidAmount||0),0);
+  $("statCount").textContent=active.length;$("statTotal").textContent=money(total);$("statPaid").textContent=money(paid);$("statDue").textContent=money(Math.max(0,total-paid));
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function openModal(inv=null){
+  editingId=inv?.id||null;clearMsg("modalMessage");$("invoiceForm").reset();$("modalTitle").textContent=inv?"Edit invoice":"New invoice";
+  $("fInvoiceNo").value=inv?.invoiceNo||"";$("fCustomer").value=inv?.customerName||"";
+  $("fInvoiceDate").value=dateInput(inv?.invoiceDate)||new Date().toISOString().slice(0,10);$("fDueDate").value=dateInput(inv?.dueDate);
+  $("fTotal").value=Number(inv?.totalAmount||0);$("fPaid").value=Number(inv?.paidAmount||0);$("fAssigned").value=inv?.assignedTo||(role==="entry"?currentUser.uid:"");$("fNotes").value=inv?.notes||"";
+  const showAssign=role!=="entry";$("assignWrap").classList.toggle("hidden",!showAssign);$("assignHelp").textContent=role==="limited"?"Limited users may create invoices for an active user by entering that user's UID.":role==="entry"?"This invoice is assigned to your account.":"Admin can assign an invoice to an active user.";
+  $("invoiceModal").classList.remove("hidden");
+}
+function closeModal(){$("invoiceModal").classList.add("hidden");}
+async function saveInvoice(e){
+ e.preventDefault();clearMsg("modalMessage");
+ const total=Number($("fTotal").value),paid=Number($("fPaid").value);
+ if(paid>total){msg("modalMessage","Paid amount cannot be greater than total amount.");return;}
+ const assignedTo=role==="entry"?currentUser.uid:$("fAssigned").value.trim();
+ if(!assignedTo){msg("modalMessage","Please enter the assigned user's UID.");return;}
+ const now=firebase.firestore.FieldValue.serverTimestamp();
+ const data={invoiceNo:$("fInvoiceNo").value.trim(),customerName:$("fCustomer").value.trim(),invoiceDate:$("fInvoiceDate").value||"",dueDate:firebase.firestore.Timestamp.fromDate(new Date($("fDueDate").value+"T12:00:00")),totalAmount:total,paidAmount:paid,status:paid>=total&&total>0?"paid":paid>0?"partial":"unpaid",archived:total>0&&paid>=total,assignedTo,notes:$("fNotes").value.trim(),updatedAt:now};
+ try{
+  if(editingId){await db.collection("invoices").doc(editingId).update(data);}
+  else{data.createdBy=currentUser.uid;data.createdAt=now;await db.collection("invoices").add(data);}
+  closeModal();await loadInvoices();msg("appMessage","Invoice saved successfully.","ok");
+ }catch(err){msg("modalMessage",err.message);}
+}
+// PDF import: text extraction first; OCR fallback for scanned/image PDFs.
+if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";}
+let pdfDrafts=[];
+function pdfDate(raw){
+ if(!raw)return ""; let m=String(raw).match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/); if(!m)return "";
+ let dd=m[1].padStart(2,'0'),mm=m[2].padStart(2,'0'),yy=m[3]; if(yy.length===2)yy=(Number(yy)>=70?'19':'20')+yy; return `${yy}-${mm}-${dd}`;
+}
+function parseInvoiceText(text,fileName){
+ const clean=text.replace(/\u00a0/g,' ').replace(/[ \t]+/g,' ');
+ const invoiceNo=(clean.match(/Invoice\s*No\.?\s*[:.]?\s*([A-Z0-9\/-]+)/i)||[])[1]||'';
+ let customer=(clean.match(/Invoice\s*To\.?\s*[:.]?\s*([^\n\r]+?)(?=\s{2,}|\s+Invoice\s*No|\n|$)/i)||[])[1]||'';
+ if(!customer){const m=clean.match(/Invoice\s*To\.?\s*[:.]?\s*([A-Z0-9 &().,'-]{3,})/i);if(m)customer=m[1].split(/\s{2,}/)[0];}
+ const dateRaw=(clean.match(/\bDate\.?\s*[:.]?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i)||[])[1]||'';
+ const dueRaw=(clean.match(/Due\s*Date\.?\s*[:.]?\s*(\d{1,2}[\/.-]\d{1,2}[\/.-]\d{2,4})/i)||[])[1]||'';
+ const moneyTokens=[...clean.matchAll(/\b\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?\b|\b\d{5,}(?:\.\d{1,2})?\b/g)].map(m=>m[0]);
+ let total=0; if(moneyTokens.length){const decimals=moneyTokens.filter(v=>/\.\d{2}$/.test(v));const chosen=decimals.length?decimals[decimals.length-1]:moneyTokens[moneyTokens.length-1];total=Number(chosen.replace(/,/g,''))||0;}
+ return {invoiceNo:invoiceNo.trim(),customerName:customer.trim(),invoiceDate:pdfDate(dateRaw),dueDate:pdfDate(dueRaw),totalAmount:total,paidAmount:0,sourceFile:fileName,rawText:clean};
+}
+async function getPdfText(file){
+ const data=new Uint8Array(await file.arrayBuffer());const pdf=await pdfjsLib.getDocument({data}).promise;let out='';
+ for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n);const content=await page.getTextContent();out+=content.items.map(x=>x.str).join(' ')+'\n';}
+ if(out.replace(/\s/g,'').length<35){
+  if(!window.Tesseract)throw new Error('OCR library load nahi hui. Internet check karke dobara try karein.');
+  out='';const worker=await Tesseract.createWorker('eng');
+  try{for(let n=1;n<=Math.min(pdf.numPages,3);n++){const page=await pdf.getPage(n);const viewport=page.getViewport({scale:1.7});const canvas=document.createElement('canvas');canvas.width=viewport.width;canvas.height=viewport.height;await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;const result=await worker.recognize(canvas);out+=result.data.text+'\n';}}
+  finally{await worker.terminate();}
+ }
+ return out;
+}
+function showPdfDrafts(){
+ const host=$("pdfResults");if(!pdfDrafts.length){host.innerHTML='';return;}
+ host.innerHTML=pdfDrafts.map((d,i)=>`<div class="pdfdraft"><div><b>${esc(d.sourceFile)}</b><small>Invoice: ${esc(d.invoiceNo||'Not detected')} · Customer: ${esc(d.customerName||'Not detected')} · Total: ${money(d.totalAmount)}</small><small>Invoice date: ${esc(d.invoiceDate||'—')} · Due date: ${esc(d.dueDate||'—')}</small>${d.warning?`<small style="color:var(--danger)">${esc(d.warning)}</small>`:''}</div><button class="small" data-pdf-review="${i}" ${(!d.invoiceNo||!d.customerName||!d.totalAmount)?'class="secondary small"':''}>Review &amp; Save</button></div>`).join('');
+}
+$("pdfFiles").addEventListener('change',async e=>{
+ const files=[...e.target.files];e.target.value='';if(!files.length)return;
+ if(files.length>5){msg('pdfMessage','Aik martaba sirf 5 PDF select karein.');return;}
+ if(files.some(f=>f.type!=='application/pdf'&&!f.name.toLowerCase().endsWith('.pdf'))){msg('pdfMessage','Sirf PDF files upload karein.');return;}
+ pdfDrafts=[];$("pdfResults").innerHTML='';msg('pdfMessage','PDF read ho rahi hain…','ok');
+ for(let i=0;i<files.length;i++){
+  try{const raw=await getPdfText(files[i]);const draft=parseInvoiceText(raw,files[i].name);if(!draft.invoiceNo||!draft.customerName||!draft.totalAmount)draft.warning='Kuch fields detect nahi huay — Save se pehle manually check/correct karein.';pdfDrafts.push(draft);}
+  catch(err){pdfDrafts.push({sourceFile:files[i].name,invoiceNo:'',customerName:'',invoiceDate:'',dueDate:'',totalAmount:0,paidAmount:0,warning:err.message});}
+  showPdfDrafts();
+ }
+ msg('pdfMessage',`${pdfDrafts.length} PDF process ho gayi. Ab har invoice ko Review & Save se check karein.`,'ok');
+});
+$("pdfResults").addEventListener('click',e=>{
+ const idx=e.target.dataset.pdfReview;if(idx===undefined)return;const d=pdfDrafts[Number(idx)];if(!d)return;
+ openModal();$("fInvoiceNo").value=d.invoiceNo;$("fCustomer").value=d.customerName;$("fInvoiceDate").value=d.invoiceDate||today();$("fDueDate").value=d.dueDate;$("fTotal").value=d.totalAmount||0;$("fPaid").value=0;$("fNotes").value='Imported from PDF: '+d.sourceFile;
+});
+function today(){return new Date().toISOString().slice(0,10);}
+
+$("loginBtn").onclick=async()=>{clearMsg("loginMessage");$("loginBtn").disabled=true;try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value);}catch(e){msg("loginMessage",e.message);}finally{$("loginBtn").disabled=false;}};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").onclick=()=>auth.signOut();
+$("newInvoiceBtn").onclick=()=>openModal();
+$("closeModal").onclick=$("cancelModal").onclick=closeModal;
+$("invoiceForm").onsubmit=saveInvoice;
+$("refreshBtn").onclick=loadInvoices;
+$("searchBox").oninput=renderInvoices;$("statusFilter").onchange=renderInvoices;
+$("invoiceRows").onclick=async e=>{
+ const edit=e.target.dataset.edit,del=e.target.dataset.delete;
+ if(edit){const inv=invoices.find(x=>x.id===edit);if(inv)openModal(inv);}
+ if(del){const inv=invoices.find(x=>x.id===del);if(inv&&confirm("Delete invoice "+(inv.invoiceNo||inv.id)+"?")){try{await db.collection("invoices").doc(del).delete();await loadInvoices();}catch(err){msg("appMessage",err.message);}}}
+};
+auth.onAuthStateChanged(async user=>{
+ currentUser=user;
+ if(!user){profile=null;role="";$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("userbar").classList.add("hidden");return;}
+ try{await loadProfile(user);showApp();await loadInvoices();}
+ catch(e){await auth.signOut();msg("loginMessage",e.message);}
+});
+</script>
+</body>
+</html>
