@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="theme-color" content="#172b4d">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZIZ ULLAH &amp; BROTHER | Project 04 Invoice</title>
+<style>
+:root{--ink:#292642;--muted:#77748e;--lav:#7866c9;--lav2:#eee9ff;--mint:#dff6ec;--cream:#fffdf7;--line:#e9e5f2;--danger:#c34c5a;--gold:#b28a48;--shadow:0 18px 55px rgba(53,43,91,.10)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;background:linear-gradient(135deg,#f2edff,#f1fbf6 55%,#fff9eb);color:var(--ink);min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 16px;background:var(--lav);color:white;font-weight:750}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#f1eef9;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff0f1;color:var(--danger);border:1px solid #f5d7da}.small{padding:7px 10px;font-size:12px}.shell{max-width:1280px;margin:auto;padding:24px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#806bd2,#9b8ce0);display:grid;place-items:center;color:white;font-weight:900;box-shadow:0 8px 20px #8d7bd044}.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:.12em}.userbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pill{background:white;border:1px solid var(--line);padding:8px 12px;border-radius:99px;font-size:12px;color:var(--muted)}.panel{background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:var(--shadow);padding:22px}.login-wrap{min-height:82vh;display:grid;place-items:center}.login{width:min(440px,100%);padding:32px}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--lav);font-weight:800}.login h2{font-size:28px;margin:8px 0}.sub{color:var(--muted);font-size:14px;line-height:1.6}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:12px;font-weight:750;color:#5d5976}.field input,.field select,.search{width:100%;border:1px solid var(--line);background:#fffefa;border-radius:11px;padding:12px;color:var(--ink);outline:none}.field input:focus,.field select:focus,.search:focus{border-color:#9d8ce2;box-shadow:0 0 0 3px #eee9ff}.full{width:100%;margin-top:8px}.notice{font-size:12px;color:var(--muted);background:#f6f3ff;padding:12px;border-radius:12px;margin-top:16px;line-height:1.5}.hidden{display:none!important}.hero{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin:10px 0 20px}.hero h2{margin:0 0 6px;font-size:26px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.stat{padding:17px;border-radius:17px;background:linear-gradient(145deg,#fff,#f8f5ff);border:1px solid var(--line)}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:25px;margin-top:7px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar .search{flex:1;min-width:170px}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:15px}table{width:100%;border-collapse:collapse;min-width:900px;background:#fff}th{text-align:left;background:#f0ebff;color:#575071;font-size:11px;text-transform:uppercase;letter-spacing:.07em;padding:13px}td{padding:12px;border-top:1px solid #f0edf5;font-size:13px}tr:hover td{background:#fcfbff}.status{display:inline-block;padding:5px 9px;border-radius:99px;font-size:11px;font-weight:800;text-transform:capitalize}.unpaid{background:#fff0f1;color:#b64150}.partial{background:#fff5df;color:#91661a}.paid{background:#e4f7ed;color:#26734e}.near-due td{background:#fff4f2!important}.actions{display:flex;gap:6px;flex-wrap:wrap}.empty{text-align:center;padding:35px;color:var(--muted)}.message{padding:11px 13px;border-radius:11px;margin:12px 0;font-size:13px;display:none;white-space:pre-wrap}.message.error{display:block;background:#fff0f1;color:#a33443}.message.ok{display:block;background:#e9f8ef;color:#26734e}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.tabs button{background:#fff;color:#625c7e;border:1px solid var(--line)}.tabs button.active{background:var(--lav);color:#fff;border-color:var(--lav)}.modal-back{position:fixed;inset:0;background:#28243d77;display:grid;place-items:center;padding:15px;z-index:5}.modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--cream);border-radius:22px;padding:24px;box-shadow:0 25px 80px #19152d55}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal-head h3{margin:0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.uploadbox{border:2px dashed #c9bee9;background:#faf8ff;border-radius:18px;padding:22px;text-align:center;margin-bottom:16px}.uploadbox input{max-width:100%}.print-brand{display:none}.foot{text-align:center;color:#928da5;font-size:11px;margin:25px 0 8px;letter-spacing:.12em}.small-note{font-size:11px;color:var(--muted)}
+@media(max-width:760px){.shell{padding:14px}.top{align-items:flex-start}.stats{grid-template-columns:repeat(2,1fr)}.hero{display:block}.hero button{margin-top:12px}.panel{padding:15px}.formgrid{grid-template-columns:1fr}.brand h1{font-size:16px}.toolbar>*{width:100%}}
+@media print{body{background:white;color:#111}.shell{max-width:none;padding:0}.top,.login-wrap,.hero,.stats,.tabs,.no-print,.foot,.message{display:none!important}#appView{display:block!important}.panel{box-shadow:none;border:0;padding:0}.print-brand{display:block;text-align:center;margin:0 0 18px;padding-bottom:12px;border-bottom:2px solid #b28a48}.print-brand h1{margin:0;color:#172b4d;font-family:Georgia,serif;font-size:26px;letter-spacing:1.5px}.print-brand .tag{font-size:10px;letter-spacing:3px;color:#9a773c;margin-top:5px}.print-brand .signature{font-family:Georgia,serif;font-style:italic;font-size:12px;letter-spacing:3px;margin-top:7px;color:#555}.table-wrap{overflow:visible;border:0}table{min-width:0;width:100%;font-size:10px}th,td{padding:7px 5px;font-size:10px}th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.actions,.action-col{display:none!important}#printTable th:last-child,#printTable td:last-child{display:none}@page{size:landscape;margin:12mm}}
+</style>
+</head>
+<body><div class="shell">
+<header class="top"><div class="brand"><div class="logo">AB</div><div><h1>AZIZ ULLAH &amp; BROTHER</h1><p>PROJECT 04 · INVOICE MANAGEMENT</p></div></div><div class="userbar hidden" id="userbar"><span class="pill" id="who"></span><button class="secondary small" id="logoutBtn">Sign out</button></div></header>
+<main id="loginView" class="login-wrap"><section class="panel login"><div class="eyebrow">WELCOME BACK</div><h2>Invoice workspace</h2><p class="sub">Sign in with your approved Project 04 account.</p><div id="loginMessage" class="message"></div><div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="name@example.com"></div><div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your password"></div><button class="full" id="loginBtn">Sign in securely</button><div class="notice">Only active accounts approved by Admin can access this workspace.</div></section></main>
+<main id="appView" class="hidden"><div class="hero"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Invoice overview</h2><div class="sub" id="welcome">Manage invoice records.</div></div><div class="actions no-print"><button id="uploadBtn">＋ Upload PDF</button><button class="secondary" id="newInvoiceBtn">＋ Manual Entry</button></div></div>
+<section class="stats"><div class="stat"><span>Active invoices</span><strong id="statCount">0</strong></div><div class="stat"><span>Total amount</span><strong id="statTotal">0.00</strong></div><div class="stat"><span>Received</span><strong id="statPaid">0.00</strong></div><div class="stat"><span>Outstanding</span><strong id="statDue">0.00</strong></div></section>
+<div class="tabs no-print"><button class="active" data-tab="records">Invoice Records</button><button data-tab="print">Print Page</button><button id="usersTab" data-tab="users">User Management</button></div>
+<section id="recordsPanel" class="panel"><div class="toolbar"><input class="search" id="searchBox" placeholder="Search invoice, party or broker"><select class="search" id="statusFilter" style="max-width:180px"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partial</option><option value="paid">Paid</option></select><button class="secondary small" id="refreshBtn">Refresh</button></div><div id="appMessage" class="message"></div><div class="table-wrap"><table><thead><tr><th>Invoice No.</th><th>Party Name</th><th>Broker</th><th>Invoice Date</th><th>Due Date</th><th>Total</th><th>Paid</th><th>Remaining</th><th>Status</th><th class="action-col">Actions</th></tr></thead><tbody id="invoiceRows"><tr><td colspan="10" class="empty">Loading records…</td></tr></tbody></table></div></section>
+<section id="printPanel" class="panel hidden"><div class="print-brand"><h1>AZIZ ULLAH &amp; BROTHER</h1><div class="tag">INVOICE RECORD &amp; STATEMENT</div><div class="signature">ARYAAN</div></div><div class="toolbar no-print"><input class="search" id="printSearch" placeholder="Search invoice or party"><select class="search" id="brokerFilter" style="max-width:240px"><option value="all">All Brokers</option></select><select class="search" id="printStatus" style="max-width:180px"><option value="all">All statuses</option><option value="unpaid">Unpaid</option><option value="partial">Partial</option><option value="paid">Paid</option></select><button id="printBtn">Print Page</button></div><div class="sub no-print" id="printCount"></div><div class="table-wrap"><table id="printTable"><thead><tr><th>Invoice No.</th><th>Party Name</th><th>Broker</th><th>Invoice Date</th><th>Due Date</th><th>Total Amount</th><th>Paid Amount</th><th>Remaining</th><th>Status</th><th class="action-col">Actions</th></tr></thead><tbody id="printRows"></tbody></table></div></section>
+<section id="usersPanel" class="panel hidden"><div class="eyebrow">ADMINISTRATION</div><h2 style="margin:6px 0">User Management</h2><p class="sub">Admin can add user accounts and set their access type.</p><div id="userMessage" class="message"></div><div class="formgrid"><div class="field"><label>User name</label><input id="newUserName" placeholder="Staff name"></div><div class="field"><label>Email address</label><input id="newUserEmail" type="email" placeholder="staff@example.com"></div><div class="field"><label>Temporary password</label><input id="newUserPassword" type="password" minlength="6" placeholder="At least 6 characters"></div><div class="field"><label>User type</label><select id="newUserRole"><option value="entry">Non-Limited User</option><option value="limited">Limited User</option></select></div></div><button id="addUserBtn">Add User</button><p class="small-note">New account is created in Firebase Authentication and its access profile is added here. Share the login email and temporary password with the user.</p><div class="table-wrap" style="margin-top:18px"><table><thead><tr><th>User</th><th>Email</th><th>Type</th><th>Status</th><th>Action</th><th>Limited edit access</th></tr></thead><tbody id="userRows"></tbody></table></div></section>
+</main><div class="foot">AZIZ ULLAH &amp; BROTHER · ARYAAN</div></div>
+<div id="invoiceModal" class="modal-back hidden"><section class="modal"><div class="modal-head"><h3 id="modalTitle">New Invoice</h3><button class="secondary small" id="closeModal">✕</button></div><div id="modalMessage" class="message"></div><form id="invoiceForm"><div class="formgrid"><div class="field"><label>Invoice Number *</label><input id="fInvoiceNo" required></div><div class="field"><label>Party Name *</label><input id="fCustomer" required></div><div class="field"><label>Broker</label><input id="fBroker"></div><div class="field"><label>Invoice Date</label><input id="fInvoiceDate" type="date"></div><div class="field"><label>Due Date</label><input id="fDueDate" type="date"></div><div class="field"><label>Total Amount *</label><input id="fTotal" type="number" min="0" step="0.01" required></div><div class="field"><label>Paid Amount</label><input id="fPaid" type="number" min="0" step="0.01" value="0"></div><div class="field" id="assignWrap"><label>Assign to User</label><select id="fAssigned"></select></div></div><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button type="submit" id="saveInvoiceBtn">Save Invoice</button></div></form></section></div>
+<div id="uploadModal" class="modal-back hidden"><section class="modal"><div class="modal-head"><h3>Upload Invoice PDFs</h3><button class="secondary small" id="closeUpload">✕</button></div><p class="sub">Select up to 5 PDF invoices. The app extracts invoice number, party name, broker, dates and total amount, then saves the PDF and invoice record.</p><div class="uploadbox"><input id="pdfFiles" type="file" accept="application/pdf,.pdf" multiple><p class="small-note">Maximum 5 PDF files per upload</p></div><div class="field" id="uploadAssignWrap"><label>Assign uploaded invoices to</label><select id="uploadAssigned"></select></div><div id="uploadMessage" class="message"></div><div class="modal-actions"><button class="secondary" id="cancelUpload">Cancel</button><button id="processUpload">Upload &amp; Save</button></div></section></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-storage-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const firebaseConfig={apiKey:"AIzaSyC8HzBT7RN1LMBHpXO8TUGBoY2ykto3OQE",authDomain:"project-04-invoice.firebaseapp.com",projectId:"project-04-invoice",storageBucket:"project-04-invoice.firebasestorage.app",messagingSenderId:"1086221203983",appId:"1:1086221203983:web:00245960cc93cf68c9417a",measurementId:"G-EVWKCDHYJ0"};
+const ADMIN_UID="1ZgEajUhsdZIRFw5YSr8lDPhZw62";firebase.initializeApp(firebaseConfig);const auth=firebase.auth(),db=firebase.firestore(),storage=firebase.storage();
+const $=id=>document.getElementById(id);let currentUser=null,profile=null,role="",invoices=[],users=[],editingId=null,secondaryAuth=null;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const money=n=>Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function dateVal(v){if(!v)return"";let d=v.toDate?v.toDate():new Date(v);return isNaN(d)?"":d.toISOString().slice(0,10)}function statusOf(x){let t=Number(x.totalAmount||0),p=Number(x.paidAmount||0);return t>0&&p>=t?"paid":p>0?"partial":"unpaid"}
+function msg(id,t,type="error"){let e=$(id);e.textContent=t;e.className="message "+type}function clearMsg(id){$(id).textContent="";$(id).className="message"}
+function isAdmin(){return role==="admin"}function isLimited(){return role==="limited"}function canEdit(x){return isAdmin()||(role==="entry"&&x.assignedTo===currentUser.uid)||(isLimited()&&(x.createdBy===currentUser.uid||(profile.editGranted||[]).includes(x.assignedTo)))}function canDelete(x){return isAdmin()}
+async function loadProfile(u){if(u.uid===ADMIN_UID){profile={name:"Admin",role:"admin",active:true};role="admin";return}let s=await db.collection("users").doc(u.uid).get();if(!s.exists)throw Error("Aapka user profile abhi approve nahi hua. Admin se rabta karein.");profile=s.data();role=profile.role||"";if(profile.active!==true)throw Error("Aapka account inactive hai. Admin se rabta karein.");if(!["entry","limited"].includes(role))throw Error("User role set nahi hai.")}
+function showApp(){ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");$("userbar").classList.remove("hidden");$("who").textContent=(profile.name||currentUser.email)+" · "+(role==="entry"?"Non-Limited":role);$("welcome").textContent="Welcome, "+(profile.name||currentUser.email)+".";$("usersTab").classList.toggle("hidden",!isAdmin());}
+async function loadUsers(){if(!isAdmin()&&!isLimited())return;let s=await db.collection("user_directory").get();users=s.docs.map(d=>({uid:d.id,...d.data()})).filter(x=>x.active!==false);fillAssigns();if(isAdmin())renderUsers()}
+function fillAssigns(){let list=[...users];if(currentUser&&!list.some(u=>u.uid===currentUser.uid))list.unshift({uid:currentUser.uid,name:profile?.name||currentUser.email,role});let opts=list.map(u=>`<option value="${esc(u.uid)}">${esc(u.name||u.email||u.uid)}${u.role==="limited"?" · Limited":""}</option>`).join("");$("fAssigned").innerHTML=opts;$("uploadAssigned").innerHTML=opts;if(role==="entry"){$("assignWrap").classList.add("hidden");$("uploadAssignWrap").classList.add("hidden")}else{$("assignWrap").classList.remove("hidden");$("uploadAssignWrap").classList.remove("hidden")}}
+async function loadInvoices(){clearMsg("appMessage");$("invoiceRows").innerHTML='<tr><td colspan="10" class="empty">Loading…</td></tr>';try{let q=db.collection("invoices");if(role==="entry")q=q.where("assignedTo","==",currentUser.uid);let s=await q.get();invoices=s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>true);renderInvoices()}catch(e){msg("appMessage",e.message);$("invoiceRows").innerHTML='<tr><td colspan="10" class="empty">Records load nahi ho sake.</td></tr>'}}
+function filteredRows(forPrint=false){let term=$(forPrint?"printSearch":"searchBox").value.trim().toLowerCase(),status=$(forPrint?"printStatus":"statusFilter").value,broker=forPrint?$("brokerFilter").value:"all";return invoices.filter(x=>{let hay=[x.invoiceNo,x.customerName,x.broker].join(" ").toLowerCase();return (!term||hay.includes(term))&&(status==="all"||statusOf(x)===status)&&(!forPrint||broker==="all"||x.broker===broker)})}
+function rowHTML(x,actions=true){let st=statusOf(x),due=dateVal(x.dueDate),remaining=Math.max(0,Number(x.totalAmount||0)-Number(x.paidAmount||0));let near=false;if(due&&st!=="paid"){let diff=(new Date(due+"T00:00:00")-new Date(new Date().toDateString()))/86400000;near=diff>=0&&diff<=2}return `<tr class="${near?"near-due":""}"><td><b>${esc(x.invoiceNo||"—")}</b></td><td>${esc(x.customerName||"—")}</td><td>${esc(x.broker||"—")}</td><td>${esc(dateVal(x.invoiceDate)||"—")}</td><td>${esc(due||"—")}</td><td>${money(x.totalAmount)}</td><td>${money(x.paidAmount)}</td><td><b>${money(remaining)}</b></td><td><span class="status ${st}">${st}</span></td>${actions?`<td class="action-col"><div class="actions">${canEdit(x)?`<button class="secondary small" data-edit="${esc(x.id)}">Edit</button>`:""}${canDelete(x)?`<button class="danger small" data-delete="${esc(x.id)}">Delete</button>`:""}${x.pdfUrl?`<button class="secondary small" data-pdf="${esc(x.pdfUrl)}">PDF</button>`:""}</div></td>`:"<td class=\"action-col\"></td>"}</tr>`}
+function renderInvoices(){let rows=filteredRows();$("invoiceRows").innerHTML=rows.map(x=>rowHTML(x,true)).join("")||'<tr><td colspan="10" class="empty">No invoices found.</td></tr>';let total=invoices.reduce((a,x)=>a+Number(x.totalAmount||0),0),paid=invoices.reduce((a,x)=>a+Number(x.paidAmount||0),0);$("statCount").textContent=invoices.length;$("statTotal").textContent=money(total);$("statPaid").textContent=money(paid);$("statDue").textContent=money(Math.max(0,total-paid));renderPrint()}
+function renderPrint(){let brokers=[...new Set(invoices.map(x=>(x.broker||"").trim()).filter(Boolean))].sort();let old=$("brokerFilter").value;$("brokerFilter").innerHTML='<option value="all">All Brokers</option>'+brokers.map(b=>`<option value="${esc(b)}">${esc(b)}</option>`).join("");if(brokers.includes(old))$("brokerFilter").value=old;let rows=filteredRows(true);$("printRows").innerHTML=rows.map(x=>rowHTML(x,false)).join("")||'<tr><td colspan="10" class="empty">No records for this filter.</td></tr>';$("printCount").textContent=rows.length+" invoice record(s) selected for printing."}
+function openInvoice(x=null){editingId=x?.id||null;clearMsg("modalMessage");$("invoiceForm").reset();$("modalTitle").textContent=x?"Edit Invoice":"New Invoice";$("fInvoiceNo").value=x?.invoiceNo||"";$("fCustomer").value=x?.customerName||"";$("fBroker").value=x?.broker||"";$("fInvoiceDate").value=dateVal(x?.invoiceDate)||new Date().toISOString().slice(0,10);$("fDueDate").value=dateVal(x?.dueDate);$("fTotal").value=x?.totalAmount??"";$("fPaid").value=x?.paidAmount??0;if(role!=="entry")$("fAssigned").value=x?.assignedTo||currentUser.uid;$("invoiceModal").classList.remove("hidden")}
+function closeInvoice(){$("invoiceModal").classList.add("hidden")}
+async function saveInvoice(e){e.preventDefault();clearMsg("modalMessage");let total=Number($("fTotal").value),paid=Number($("fPaid").value);if(paid>total){msg("modalMessage","Paid amount total se zyada nahi ho sakta.");return}let assignedTo=role==="entry"?currentUser.uid:$("fAssigned").value;if(!assignedTo){msg("modalMessage","Assigned user select karein.");return}let target=users.find(u=>u.uid===assignedTo);let data={invoiceNo:$("fInvoiceNo").value.trim(),customerName:$("fCustomer").value.trim(),broker:$("fBroker").value.trim(),invoiceDate:$("fInvoiceDate").value||"",dueDate:$("fDueDate").value||"",totalAmount:total,paidAmount:paid,status:statusOf({totalAmount:total,paidAmount:paid}),archived:total>0&&paid>=total,assignedTo,assignedToName:target?.name||profile.name,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};try{if(editingId){let old=invoices.find(x=>x.id===editingId);if(!canEdit(old))throw Error("Aapko is invoice ko edit karne ki permission nahi.");await db.collection("invoices").doc(editingId).update(data)}else{data.createdBy=currentUser.uid;data.createdByName=profile.name||currentUser.email;data.createdAt=firebase.firestore.FieldValue.serverTimestamp();await db.collection("invoices").add(data)}closeInvoice();await loadInvoices();msg("appMessage","Invoice saved successfully.","ok")}catch(err){msg("modalMessage",err.message)}}
+function parseDate(s){if(!s)return"";let m=s.match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);if(!m)return"";let y=m[3].length===2?"20"+m[3]:m[3];return `${y}-${m[2].padStart(2,"0")}-${m[1].padStart(2,"0")}`}
+function extractField(text,labels){
+  const lines=String(text||"").split(/\n+/).map(s=>s.trim()).filter(Boolean);
+  const stop=/\b(?:invoice\s*(?:no|number|date)|inv\.?\s*#?|party\s*name|customer\s*name|invoice\s*to|broker|due\s*date|grand\s*total|net\s*total|total\s*amount|sub\s*total|subtotal|phone|address|email)\b/i;
+  for(const label of labels){
+    const re=new RegExp("^(?:.*?)(?:"+label+")\\s*[:#-]?\\s*(.*)$","i");
+    for(let i=0;i<lines.length;i++){
+      const m=lines[i].match(re);
+      if(!m) continue;
+      let value=(m[1]||"").trim();
+      if(!value && lines[i+1]) value=lines[i+1].trim();
+      value=value.split(/\s{2,}/)[0].trim();
+      value=value.replace(/\s+(?=(?:Invoice\s*(?:No|Date)|Due\s*Date|Broker|Grand\s*Total|Net\s*Total|Total\s*Amount)\b).*$/i,"").trim();
+      if(value && !/^(date|due date|invoice no\.?|broker)$/i.test(value)) return value;
+    }
+  }
+  return "";
+}
+function parseInvoiceText(raw){
+  const t=String(raw||"").replace(/\r/g,"\n").replace(/[ \t]+/g," ").replace(/\n{2,}/g,"\n");
+  const invoiceNo=extractField(t,["Invoice\\s*No\\.?","Invoice\\s*#","Inv\\.?\\s*No\\.?"]);
+  let customer=extractField(t,["Invoice\\s*To","Party\\s*Name","Customer\\s*Name","Party"]);
+  const broker=extractField(t,["Broker"]);
+  const dateText=extractField(t,["Invoice\\s*Date","Date"]);
+  const dueText=extractField(t,["Due\\s*Date"]);
+  // Keep only the party-name segment; remove any trailing invoice labels/details.
+  customer=String(customer||"").replace(/\s+(?:Broker|Invoice\s*(?:No|Date)|Due\s*Date|Phone|Address|Grand\s*Total|Total\s*Amount)\b.*$/i,"").replace(/^[\s:,-]+|[\s,;|]+$/g,"").trim();
+  let totalText="";
+  const totalLines=t.split("\n").filter(line=>/(?:Grand\s*Total|Net\s*Total|Total\s*Amount|Total\s*Rs)/i.test(line));
+  for(const line of totalLines.reverse()){
+    const m=line.match(/(?:Grand\s*Total|Net\s*Total|Total\s*Amount|Total)\s*[:\-]?\s*(?:Rs\.?|PKR)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+    if(m){totalText=m[1];break;}
+  }
+  if(!totalText){
+    const nums=[...t.matchAll(/(?:Rs\.?|PKR)?\s*\b(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d{5,}(?:\.\d{1,2})?)\b/g)].map(m=>m[1]);
+    totalText=nums.at(-1)||"";
+  }
+  const clean=v=>String(v||"").replace(/\s{2,}/g," ").trim().replace(/[|]+$/g,"");
+  return {
+    invoiceNo:clean(invoiceNo).split(/\s+(?:Date|Due\s*Date|Party\s*Name|Broker)\b/i)[0],
+    customerName:clean(customer).slice(0,100),
+    broker:clean(broker).split(/\s+(?:Invoice|Date|Due\s*Date|Grand\s*Total)\b/i)[0],
+    invoiceDate:parseDate(dateText)||parseDate(t.match(/\b\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{2,4}\b/)?.[0]),
+    dueDate:parseDate(dueText),
+    totalAmount:Number(String(totalText).replace(/,/g,""))||0
+  };
+}
+async function pdfText(file){
+  const buf=await file.arrayBuffer(),pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let text="";
+  for(let i=1;i<=pdf.numPages;i++){
+    const page=await pdf.getPage(i),content=await page.getTextContent();
+    // Group PDF text fragments by vertical position so labels and values remain on separate lines.
+    const rows=[];
+    for(const item of content.items){
+      if(!item.str||!item.str.trim()) continue;
+      const y=Math.round(item.transform?.[5]||0);
+      let row=rows.find(r=>Math.abs(r.y-y)<=3);
+      if(!row){row={y,items:[]};rows.push(row);}
+      row.items.push({x:item.transform?.[4]||0,str:item.str.trim()});
+    }
+    rows.sort((a,b)=>b.y-a.y);
+    text+=rows.map(r=>r.items.sort((a,b)=>a.x-b.x).map(x=>x.str).join(" ")).join("\n")+"\n";
+  }
+  return text;
+}
+async function processPDFs(){
+  const files=[...$("pdfFiles").files];
+  if(!files.length){msg("uploadMessage","Pehle PDF file select karein.");return}
+  if(files.length>5){msg("uploadMessage","Ek waqt mein maximum 5 PDF files upload ho sakti hain.");return}
+  const assigned=role==="entry"?currentUser.uid:$("uploadAssigned").value;
+  if(!assigned){msg("uploadMessage","Assigned user select karein.");return}
+  const who=users.find(u=>u.uid===assigned),button=$("processUpload");
+  button.disabled=true;
+  let saved=0; const errors=[]; const background=[];
+  try{
+    msg("uploadMessage",`PDF files upload ho rahi hain… 0/${files.length}`,"ok");
+    // Upload all selected PDFs together; do not wait for PDF text extraction first.
+    const results=await Promise.allSettled(files.map(async(f,index)=>{
+      if(f.type!=="application/pdf"&&!f.name.toLowerCase().endsWith(".pdf"))throw Error("PDF file required");
+      const safeName=f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path=`invoice-pdfs/${assigned}/${Date.now()}_${index}_${safeName}`;
+      const ref=storage.ref().child(path);
+      await ref.put(f,{contentType:"application/pdf"});
+      const url=await ref.getDownloadURL();
+      const payload={invoiceNo:f.name.replace(/\.pdf$/i,""),customerName:"",broker:"",invoiceDate:"",dueDate:"",totalAmount:0,paidAmount:0,status:"unpaid",archived:false,assignedTo:assigned,assignedToName:who?.name||profile.name,createdBy:currentUser.uid,createdByName:profile.name||currentUser.email,createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),pdfUrl:url,pdfPath:path,sourceFileName:f.name,detailsStatus:"processing"};
+      const doc=await db.collection("invoices").add(payload);
+      saved++;
+      msg("uploadMessage",`${saved}/${files.length} PDF upload aur save ho gayi… details background mein aa rahi hain.`,"ok");
+      // Start extraction only after the PDF has been safely uploaded and its record saved.
+      background.push((async()=>{
+        try{
+          const extracted=parseInvoiceText(await pdfText(f));
+          const hasDetails=!!(extracted.invoiceNo||extracted.customerName||extracted.broker||extracted.invoiceDate||extracted.dueDate||extracted.totalAmount);
+          await doc.update({...(hasDetails?extracted:{}),detailsStatus:hasDetails?"complete":"needs_review",updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+          return {name:f.name,ok:hasDetails};
+        }catch(e){
+          await doc.update({detailsStatus:"needs_review",detailsError:String(e.message||e).slice(0,180),updatedAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(()=>{});
+          return {name:f.name,ok:false,error:e.message||String(e)};
+        }
+      })());
+      return {name:f.name,ok:true};
+    }));
+    results.forEach((r,i)=>{if(r.status==="rejected")errors.push(files[i].name+": "+(r.reason?.message||String(r.reason)))});
+    await loadInvoices();
+    $("pdfFiles").value="";
+    button.disabled=false;
+    if(saved){
+      msg("uploadMessage",`${saved} PDF file(s) foran upload aur save ho gayi hain.${errors.length?"\nUpload errors: "+errors.join(" | "):""} Details background mein extract ho rahi hain.`,errors.length?"error":"ok");
+      Promise.all(background).then(async outcomes=>{
+        await loadInvoices();
+        const failed=outcomes.filter(x=>!x.ok);
+        msg("uploadMessage",`${saved} PDF save ho gayi. ${outcomes.length-failed.length} ki details read ho gayi hain.${failed.length?"\nIn files ki details manually check karein: "+failed.map(x=>x.name).join(", "):""}${errors.length?"\nUpload errors: "+errors.join(" | "):""}`,failed.length||errors.length?"error":"ok");
+      });
+    }else msg("uploadMessage",errors.join("\n")||"Upload nahi ho saka.","error");
+  }catch(e){msg("uploadMessage","Upload error: "+(e.message||String(e)),"error");button.disabled=false}
+}
+function openUpload(){$("pdfFiles").value="";clearMsg("uploadMessage");if(role!=="entry")$("uploadAssigned").value=currentUser.uid;$("uploadModal").classList.remove("hidden")}function closeUpload(){$("uploadModal").classList.add("hidden")}
+async function renderUsers(){let s=await db.collection("user_directory").get();users=s.docs.map(d=>({uid:d.id,...d.data()}));$("userRows").innerHTML=users.map(u=>`<tr><td>${esc(u.name||"—")}</td><td>${esc(u.email||"—")}</td><td>${u.role==="limited"?"Limited":"Non-Limited"}</td><td>${u.active===false?"Inactive":"Active"}</td><td><button class="secondary small" data-toggle-user="${esc(u.uid)}" data-active="${u.active===false?"false":"true"}">${u.active===false?"Activate":"Deactivate"}</button></td><td>${u.role==="limited"?`<button class="secondary small" data-grants="${esc(u.uid)}">Set edit access</button>`:"—"}</td></tr>`).join("")||'<tr><td colspan="6" class="empty">No users added.</td></tr>'}
+async function addUser(){clearMsg("userMessage");let name=$("newUserName").value.trim(),email=$("newUserEmail").value.trim(),password=$("newUserPassword").value,access=$("newUserRole").value;if(!name||!email||password.length<6){msg("userMessage","Name, email aur kam az kam 6 characters ka temporary password enter karein.");return}$("addUserBtn").disabled=true;try{if(!secondaryAuth){let secondary=firebase.initializeApp(firebaseConfig,"secondary-auth");secondaryAuth=secondary.auth()}let cred=await secondaryAuth.createUserWithEmailAndPassword(email,password);let uid=cred.user.uid;await cred.user.sendEmailVerification().catch(()=>{});await db.collection("users").doc(uid).set({uid,name,email,role:access,active:true,editGranted:[],createdAt:firebase.firestore.FieldValue.serverTimestamp()});await db.collection("user_directory").doc(uid).set({uid,name,email,role:access,active:true});await secondaryAuth.signOut();$("newUserName").value=$("newUserEmail").value=$("newUserPassword").value="";await loadUsers();msg("userMessage","User account successfully add ho gaya.","ok")}catch(e){msg("userMessage",e.message)}finally{$("addUserBtn").disabled=false}}
+async function setLimitedEditAccess(uid){
+  const target=users.find(u=>u.uid===uid);
+  if(!target||target.role!=="limited") return;
+  const current=(target.editGranted||[]).join(", ");
+  const names=users.filter(u=>u.uid!==uid).map(u=>`${u.name||u.email||u.uid} = ${u.uid}`).join("\n");
+  const answer=prompt("Is Limited User ko jin users ki invoices edit karne ki permission deni hai, unke UID comma se separate karke likhein. Khali chhorne se sab permissions band ho jayengi.\n\nUsers:\n"+names,current);
+  if(answer===null) return;
+  const ids=[...new Set(answer.split(",").map(x=>x.trim()).filter(Boolean))];
+  try{
+    await db.collection("users").doc(uid).update({editGranted:ids});
+    target.editGranted=ids;
+    msg("userMessage","Limited User ki edit permissions update ho gayi hain.","ok");
+  }catch(e){msg("userMessage",e.message)}
+}
+async function toggleUser(uid,active){try{await db.collection("users").doc(uid).update({active:!active});await db.collection("user_directory").doc(uid).update({active:!active});await loadUsers();msg("userMessage","User status updated.","ok")}catch(e){msg("userMessage",e.message)}}
+function switchTab(tab){["records","print","users"].forEach(t=>{$(t+"Panel").classList.toggle("hidden",t!==tab);document.querySelector(`[data-tab="${t}"]`)?.classList.toggle("active",t===tab)});if(tab==="print")renderPrint();if(tab==="users"&&isAdmin())renderUsers()}
+$("loginBtn").onclick=async()=>{clearMsg("loginMessage");$("loginBtn").disabled=true;try{await auth.signInWithEmailAndPassword($("email").value.trim(),$("password").value)}catch(e){msg("loginMessage",e.message)}finally{$("loginBtn").disabled=false}};$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click()});$("logoutBtn").onclick=()=>auth.signOut();$("newInvoiceBtn").onclick=()=>openInvoice();$("uploadBtn").onclick=openUpload;$("closeModal").onclick=$("cancelModal").onclick=closeInvoice;$("invoiceForm").onsubmit=saveInvoice;$("closeUpload").onclick=$("cancelUpload").onclick=closeUpload;$("processUpload").onclick=processPDFs;$("refreshBtn").onclick=loadInvoices;$("searchBox").oninput=renderInvoices;$("statusFilter").onchange=renderInvoices;$("printSearch").oninput=renderPrint;$("brokerFilter").onchange=renderPrint;$("printStatus").onchange=renderPrint;$("printBtn").onclick=()=>window.print();$("addUserBtn").onclick=addUser;document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+$("invoiceRows").onclick=async e=>{let edit=e.target.dataset.edit,del=e.target.dataset.delete,pdf=e.target.dataset.pdf;if(edit){let x=invoices.find(v=>v.id===edit);if(x)openInvoice(x)}if(del){let x=invoices.find(v=>v.id===del);if(x&&confirm("Delete invoice "+(x.invoiceNo||"")+"?")){try{if(x.pdfPath)await storage.ref().child(x.pdfPath).delete().catch(()=>{});await db.collection("invoices").doc(del).delete();await loadInvoices()}catch(err){msg("appMessage",err.message)}}}if(pdf)window.open(pdf,"_blank")};$("userRows").onclick=e=>{let uid=e.target.dataset.toggleUser,grant=e.target.dataset.grants;if(uid)toggleUser(uid,e.target.dataset.active==="true");if(grant)setLimitedEditAccess(grant)};
+auth.onAuthStateChanged(async u=>{currentUser=u;if(!u){profile=null;role="";$("loginView").classList.remove("hidden");$("appView").classList.add("hidden");$("userbar").classList.add("hidden");return}try{await loadProfile(u);showApp();if(isAdmin()||isLimited())await loadUsers();else{users=[{uid:u.uid,name:profile.name||u.email,role:"entry",active:true}];fillAssigns()}await loadInvoices()}catch(e){msg("loginMessage",e.message);await auth.signOut()}});
+</script></body></html>
